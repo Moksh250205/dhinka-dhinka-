@@ -1,0 +1,49 @@
+{
+  "intro": {
+    "eyebrow": "Astro + Tailwind on Render",
+    "title": "It works.",
+    "subtitle": "Server-rendered Astro, Tailwind styling and live API routes — all deployed on Render."
+  },
+  "ssrDemo": {
+    "eyebrow": "Server-side rendering",
+    "title": "Rendered on the server, hydrated on the client",
+    "description": "This page is rendered on the server on every request. The values below come from the server render, then update live in the browser.",
+    "rows": [
+      {
+        "label": "Server time",
+        "id": "server-time",
+        "value": "Rendered at build time"
+      },
+      {
+        "label": "Client time",
+        "id": "client-time",
+        "value": "Waiting for the client…"
+      },
+      {
+        "label": "Render mode",
+        "id": "render-mode",
+        "value": "SSR (server output)"
+      }
+    ]
+  },
+  "apiDemo": {
+    "eyebrow": "API Route",
+    "title": "Try the live API endpoint",
+    "description": "Send a name to /api/hello and inspect the JSON response returned by the server.",
+    "form": {
+      "inputId": "name-input",
+      "buttonId": "api-button",
+      "placeholder": "Enter a name",
+      "buttonLabel": "Say hello",
+      "loadingLabel": "Loading…",
+      "defaultName": "World"
+    },
+    "response": {
+      "panelId": "api-response",
+      "emptyState": "No response yet. Submit a name to see the JSON returned by /api/hello.",
+      "hint": "GET /api/hello?name={name}",
+      "endpoint": "/api/hello?name={name}",
+      "errorMessage": "Something went wrong while calling the API. Please try again."
+    }
+  }
+}
