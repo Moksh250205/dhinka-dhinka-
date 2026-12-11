@@ -1,0 +1,32 @@
+---
+import homePage from '../data/homePage.json';
+import DemoCard from './DemoCard.astro';
+
+interface Props {
+  class?: string;
+  serverTime: string;
+}
+
+const { class: className, serverTime } = Astro.props;
+const { ssrDemo } = homePage;
+---
+
+<DemoCard
+  eyebrow={ssrDemo.eyebrow}
+  title={ssrDemo.title}
+  description={ssrDemo.description}
+  class={className}
+>
+  <dl class="space-y-2 text-sm">
+    {
+      ssrDemo.rows.map((row) => (
+        <div class="flex items-center justify-between gap-4 border-b border-neutral-800/60 pb-2 last:border-0 last:pb-0">
+          <dt class="text-neutral-400">{row.label}</dt>
+          <dd id={row.id} class="font-mono text-neutral-100">
+            {row.id === 'server-time' ? serverTime : row.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</DemoCard>
